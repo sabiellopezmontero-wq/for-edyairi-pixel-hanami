@@ -1,0 +1,361 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --pink: #f5a6c8;
+    --dark-pink: #c85d91;
+    --light-pink: #ffe4ef;
+    --white: #fff8fc;
+    --brown: #80546b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Press Start 2P', monospace;
+    background: #ffe9f2;
+    color: var(--dark-pink);
+    overflow-x: hidden;
+    image-rendering: pixelated;
+}
+
+/* PIXEL BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        linear-gradient(#ffffff55 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff55 1px, transparent 1px),
+        linear-gradient(180deg, #ffe8f2, #f9bfd8);
+    background-size: 16px 16px, 16px 16px, 100% 100%;
+}
+
+/* SAKURA PETALS */
+
+.hearts-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.heart {
+    position: absolute;
+    top: -30px;
+    color: #ec80ad;
+    font-size: 18px;
+    animation: falling linear forwards;
+    text-shadow: 2px 2px #ffffff;
+}
+
+@keyframes falling {
+    0% {
+        transform: translate(0, -10px) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(70px, 110vh) rotate(180deg);
+    }
+}
+
+/* MAIN SCREEN */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.pixel-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.container h1 {
+    font-size: clamp(22px, 5vw, 38px);
+    line-height: 1.8;
+    color: #d5689c;
+    text-shadow: 4px 4px #ffc3dd;
+}
+
+.sakura-tree {
+    font-size: 75px;
+    margin: 20px;
+    filter: drop-shadow(4px 4px #d88cac);
+    animation: treeMove 2s steps(4) infinite;
+}
+
+@keyframes treeMove {
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.description {
+    font-size: 10px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+/* PIXEL ENVELOPE */
+
+.pixel-envelope {
+    width: 190px;
+    height: 125px;
+    position: relative;
+    background: #f5a6c8;
+    border: 5px solid #c85d91;
+    box-shadow: 8px 8px 0 #d78eae;
+    margin: 20px 0 35px;
+}
+
+.pixel-letter {
+    position: absolute;
+    top: -25px;
+    left: 30px;
+    width: 120px;
+    height: 100px;
+    background: white;
+    border: 4px solid #d98bac;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    color: #e77aa7;
+}
+
+.pixel-envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #f3a0c2;
+    clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+    border-bottom: 4px solid #c85d91;
+}
+
+.pixel-seal {
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 25px;
+    z-index: 2;
+    text-shadow: 2px 2px #c85d91;
+}
+
+/* BUTTONS */
+
+button {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    line-height: 2;
+    padding: 15px;
+    background: #e989b4;
+    color: white;
+    border: 4px solid #bd5686;
+    box-shadow: 5px 5px 0 #bd5686;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+button:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 #bd5686;
+}
+
+.signature {
+    margin-top: 30px;
+    font-size: 9px;
+    line-height: 2;
+}
+
+/* LETTER SCREEN */
+
+.letter-screen {
+    display: none;
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 40px 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter-screen.show {
+    display: flex;
+    animation: pixelAppear 0.5s steps(5);
+}
+
+@keyframes pixelAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PIXEL PAPER */
+
+.letter-paper {
+    max-width: 750px;
+    width: 100%;
+    background: #fff9fc;
+    padding: 40px;
+    border: 6px solid #dc91b1;
+    box-shadow:
+        8px 8px 0 #c86b96,
+        16px 16px 0 #edb4cc;
+    text-align: center;
+}
+
+.letter-decoration {
+    font-size: 35px;
+}
+
+.letter-date {
+    font-size: 9px;
+    line-height: 2;
+    margin: 20px 0;
+}
+
+.letter-paper h2 {
+    font-size: 17px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+.letter-content {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 2;
+    color: var(--brown);
+    text-align: left;
+}
+
+.letter-content p {
+    margin-bottom: 22px;
+}
+
+.letter-content strong {
+    color: #c85d91;
+}
+
+/* FINAL MESSAGE */
+
+.final-message {
+    margin: 35px 0;
+    padding-top: 30px;
+    border-top: 4px dashed #efb0ca;
+}
+
+.big-heart {
+    font-size: 55px;
+    animation: heartBeat 1s steps(2) infinite;
+}
+
+@keyframes heartBeat {
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.final-message h2 {
+    font-size: 16px;
+    margin: 20px 0;
+}
+
+.final-message p {
+    font-family: Georgia, serif;
+}
+
+#finishButton {
+    margin-top: 15px;
+}
+
+/* FINAL SCREEN */
+
+.final-screen {
+    display: none;
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.final-screen.show {
+    display: flex;
+    animation: pixelAppear 0.6s steps(5);
+}
+
+.final-content h1 {
+    font-size: clamp(20px, 5vw, 38px);
+    line-height: 2;
+    margin: 10px 0;
+}
+
+.final-content p {
+    font-size: 9px;
+    line-height: 2.5;
+}
+
+.pink-title {
+    color: #e278a7;
+    text-shadow: 4px 4px #ffc2dc;
+}
+
+.final-subtitle {
+    margin-top: 25px;
+    font-family: Georgia, serif;
+    font-size: 17px !important;
+}
+
+.final-hearts {
+    margin-top: 30px;
+    font-size: 30px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .letter-paper {
+        padding: 25px 18px;
+    }
+
+    .letter-content {
+        font-size: 15px;
+    }
+
+    .letter-paper h2 {
+        font-size: 14px;
+    }
+
+    .container h1 {
+        font-size: 22px;
+    }
+
+    button {
+        font-size: 9px;
+    }
+}
